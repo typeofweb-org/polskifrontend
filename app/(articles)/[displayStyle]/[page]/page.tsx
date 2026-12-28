@@ -1,11 +1,14 @@
+import { notFound } from 'next/navigation';
+
 import { getLastArticlePage, getLastBlogPage } from '../../../../api-helpers/articles';
 import { closeConnection, openConnection } from '../../../../api-helpers/prisma/db';
 import { BlogsGrid } from '../../../../components/BlogsGrid/BlogsGrid';
 import { BlogsList } from '../../../../components/BlogsList/BlogsList';
 import { MAX_PAGES, REVALIDATION_TIME } from '../../../../constants';
-import { getPagesArray } from '../../../../utils/array-utils';
 
 import type { DisplayStyle } from '../../../../types';
+
+import { getPagesArray } from '../../../../utils/array-utils';
 
 type HomePageProps = {
   readonly params: {
@@ -24,8 +27,13 @@ export default function HomePage({ params }: HomePageProps) {
     return <BlogsGrid page={page} />;
   }
 
-  // @ts-expect-error Server Component
-  return <BlogsList page={page} />;
+  if (displayStyle === 'list') {
+    // @ts-expect-error Server Component
+    return <BlogsList page={page} />;
+  }
+
+  // the route matches any URL, so everything else would render (and cache) the list
+  return notFound();
 }
 
 export const generateStaticParams = async () => {
