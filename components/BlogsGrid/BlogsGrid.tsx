@@ -29,6 +29,7 @@ export const BlogsGrid = async ({ page }: BlogsGridProps) => {
                     className={Styles.favicon}
                     height={16}
                     width={16}
+                    unoptimized
                   />
                 )}
                 {blog.name}

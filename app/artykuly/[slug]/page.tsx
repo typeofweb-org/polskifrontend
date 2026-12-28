@@ -45,6 +45,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               className={Styles.favicon}
               height={16}
               width={16}
+              unoptimized
             />
           )}
           {article.blog.name}
